@@ -1,0 +1,39 @@
+{
+  "name": "docweave",
+  "version": "0.1.0",
+  "description": "A modular document processing and conversion engine",
+  "author": "DOCWEAVE contributors",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "docweave": "bin/docweave.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "README.md",
+    "ARCHITECTURE.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rm -rf dist",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && tsx --test tests/*.test.ts",
+    "start": "node bin/docweave.js --help",
+    "dev": "tsx src/cli/main.ts",
+    "example": "npm run build && node bin/docweave.js convert examples/sample.html examples/output.html"
+  },
+  "dependencies": {
+    "parse5": "^8.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.2"
+  }
+}
